@@ -6,4 +6,4 @@ The minimum number of measurements to run the calibration is 3, assuming almost 
 
 **N.B**: While for RGB cameras, global shutter allows for single-instant acquisition of the whole image plane, LiDARs suffer from rolling shutter effects. Keep the target **still** during the acquisitions to improve the estimation accuracy.
 
-The details about running this calibration are given in [[Usage|Usage]]
+The details to run the LiDAR-RGB calibration are provided in [[Usage|Usage]]
