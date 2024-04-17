@@ -42,14 +42,32 @@ rosrun ca2lib calibrate_lidar_camera_offline \
     --output <lidar_in_cam.yaml> \
     --iterations <num_iter> \
     --threshold-inlier <inlier_th> \
-    --huber <huber_th>
+    --huber <huber_th> \
+    --damping <damping_factor>
 ```
 
+This table reports the standard values for iterations, inlier threshold, huber threshold and damping factor
 
+| **iterations** | **threshold-inlier** | **huber** | **damping** |
+| -------------- | -------------------- | --------- | ----------- |
+|      10        |         3.0          |     0.1   |     10.0    |
 
+We empirically found these values and experiments for the paper ran with them.
+In case you use more than 3 measurements and encounter `NotEnoughMeasurements`, you might want to relax some of these parameters:
 
+- Increase the `threshold-inlier` (at most 10 or similar)
+- Increase the `huber` threshold (at most 2.0 or similar)
+
+If during optimization you observe an ever decreasing `chi_inliers`, you might want to:
+
+- Increase the number of `iterations`
+- Decrease the `damping` factor (set to 0.0 for fast convergence at cost of stability)
 
 ## Online Calibration
+
+We discourage the use of the online calibration system. In case you want to follow this approach, we suggest applying the tips suggested in the previous section to relax the solver's convergence basin.
+
+To run the calibration, simply run:
 
 ```shell
 rosrun ca2lib calibrate_lidar_camera \
@@ -60,7 +78,9 @@ rosrun ca2lib calibrate_lidar_camera \
     -o <lidar_in_cam.yaml>
 ```
 
-Finally, visualize your setup reprojections:
+## Visualization
+
+Once you obtained your extrinsics, you can visualize the LiDAR projection onto the image plane by using:
 
 ```shell
 rosrun ca2lib visualize_lidar_in_camera \
